@@ -2,8 +2,6 @@
   const $ = (id) => document.getElementById(id);
   const INDUCTION = ["emi", "faraday", "lenz", "gen"];
   const LETTERS = ["A", "B", "C", "D", "E", "F"];
-  // Balanced 50: questions per topic (weighted toward induction), adds up to 50.
-  const QUOTA = { fields: 5, em: 5, motor: 5, particles: 7, emi: 10, faraday: 6, lenz: 8, gen: 4 };
   QUESTIONS.forEach((q, i) => (q.id = i));
 
   // ---- storage (optional; works without it) ----
@@ -38,29 +36,6 @@
     show("start");
   }
 
-  // Pick a balanced set: a fixed quota per topic, and inside each topic at most one
-  // question per concept group (g) until every group has been used once.
-  function balancedSet() {
-    const out = [];
-    for (const [t, n] of Object.entries(QUOTA)) {
-      const buckets = {};
-      shuffle(QUESTIONS.filter((q) => q.t === t)).forEach((q) => {
-        const k = q.g || "solo-" + q.id;
-        (buckets[k] = buckets[k] || []).push(q);
-      });
-      const order = shuffle(Object.values(buckets));
-      const picked = [];
-      while (picked.length < n && order.some((b) => b.length)) {
-        for (const b of order) {
-          if (picked.length >= n) break;
-          if (b.length) picked.push(b.shift());
-        }
-      }
-      out.push(...picked);
-    }
-    return out;
-  }
-
   function getMode() { return document.querySelector('input[name="mode"]:checked').value; }
 
   function startTest(pool, n) {
@@ -83,7 +58,7 @@
     b.addEventListener("click", () => {
       const p = b.dataset.preset;
       if (p === "full") startTest(QUESTIONS);
-      else if (p === "balanced") startTest(balancedSet());
+      else if (p === "hard") startTest(QUESTIONS.filter((q) => q.h));
       else if (p === "quick") startTest(QUESTIONS, 30);
       else if (p === "induction") startTest(QUESTIONS.filter((q) => INDUCTION.includes(q.t)));
       else if (p === "missed") { const s = missedSet(); startTest(QUESTIONS.filter((q) => s.has(q.q))); }

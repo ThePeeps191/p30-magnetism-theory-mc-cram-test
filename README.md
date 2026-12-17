@@ -3,7 +3,7 @@
 A static, no-build quiz site for last-minute review of the Physics 30 IB magnetism unit: **166 theory multiple-choice questions**, with extra weight on electromagnetic induction (moving conductors, flux, Faraday's law, Lenz's law, generators).
 
 ## Features
-- **Presets:** Balanced 50 (all 8 topics, no two questions on the same concept, weighted toward induction; a new set each time) · Induction focus · Full unit test · Quick 30 · Retry missed questions
+- **Presets:** Hardest 50 (a fixed, hand-picked set of the trickiest questions covering every topic, 30 of them on induction) · Induction focus · Full unit test · Quick 30 · Retry missed questions
 - **Custom test:** pick topics and number of questions
 - **Practice mode** (instant feedback with explanations) or **Exam mode** (answers revealed at the end)
 - Questions and answer options are shuffled every time
@@ -19,5 +19,5 @@ The site will be live at `https://<username>.github.io/p30-magnetism-theory-mc-c
 
 ## Editing questions
 All questions are in `questions.js`. Each entry is
-`{ t: topicKey, g: conceptGroup (optional), q: "question", o: [correct, wrong, wrong, wrong], a: 0, e: "explanation" }`.
-Options are shuffled at runtime, so the correct answer can be listed first. Questions that share a `g` are variants of one concept; Balanced 50 takes at most one per group (until every group in a topic is used), with per-topic quotas set in `QUOTA` in `app.js`.
+`{ t: topicKey, h: 1 (optional), q: "question", o: [correct, wrong, wrong, wrong], a: 0, e: "explanation" }`.
+Options are shuffled at runtime, so the correct answer can be listed first. Questions marked `h: 1` make up the Hardest 50 preset.
