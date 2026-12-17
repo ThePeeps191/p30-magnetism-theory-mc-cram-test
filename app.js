@@ -1,6 +1,6 @@
 (() => {
   const $ = (id) => document.getElementById(id);
-  const INDUCTION = ["emi", "faraday", "lenz", "gen", "apps"];
+  const INDUCTION = ["emi", "faraday", "lenz", "gen"];
   const LETTERS = ["A", "B", "C", "D", "E", "F"];
   QUESTIONS.forEach((q, i) => (q.id = i));
 

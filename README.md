@@ -1,6 +1,6 @@
 # P30 Magnetism · Theory MC Cram Test
 
-A static, no-build quiz site for last-minute review of the Physics 30 IB magnetism unit: **160 theory multiple-choice questions**, with extra weight on electromagnetic induction (moving conductors, flux, Faraday's law, Lenz's law, generators, eddy currents).
+A static, no-build quiz site for last-minute review of the Physics 30 IB magnetism unit: **166 theory multiple-choice questions**, with extra weight on electromagnetic induction (moving conductors, flux, Faraday's law, Lenz's law, generators).
 
 ## Features
 - **Presets:** Induction focus · Full unit test · Quick 30 · Retry missed questions
