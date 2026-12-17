@@ -58,6 +58,7 @@
     b.addEventListener("click", () => {
       const p = b.dataset.preset;
       if (p === "full") startTest(QUESTIONS);
+      else if (p === "hard") startTest(QUESTIONS.filter((q) => q.h));
       else if (p === "quick") startTest(QUESTIONS, 30);
       else if (p === "induction") startTest(QUESTIONS.filter((q) => INDUCTION.includes(q.t)));
       else if (p === "missed") { const s = missedSet(); startTest(QUESTIONS.filter((q) => s.has(q.q))); }
