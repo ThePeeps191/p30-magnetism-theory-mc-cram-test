@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P30 Magnetism · Theory MC Cram Test</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧲</text></svg>">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand" id="homeLink" role="button" tabindex="0">🧲 P30 Magnetism <span>Theory MC Cram</span></div>
+  <button class="ghost" id="cheatBtn" type="button">Hand-rule cheat sheet</button>
+</header>
+
+<main>
+  <!-- START -->
+  <section id="start" class="screen active">
+    <h1>Magnetism Unit: Theory MC Cram Test</h1>
+    <p class="lead"><span id="totalCount"></span> theory multiple-choice questions, with extra weight on <b>induction, flux, Faraday &amp; Lenz</b>. Questions and answer options are shuffled every time.</p>
+
+    <div class="presets">
+      <button class="preset primary" data-preset="induction"><b>⚡ Induction focus</b><span>Moving conductors, flux, Faraday, Lenz, generators</span></button>
+      <button class="preset" data-preset="full"><b>📝 Full unit test</b><span>Every question in the bank</span></button>
+      <button class="preset" data-preset="quick"><b>⏱ Quick 30</b><span>30 random questions from all topics</span></button>
+      <button class="preset" data-preset="missed" id="missedBtn"><b>🔁 Missed questions</b><span id="missedInfo">Questions you got wrong before</span></button>
+    </div>
+
+    <details class="custom">
+      <summary>Custom test (pick topics)</summary>
+      <div id="topicList" class="topics"></div>
+      <div class="row">
+        <label>Number of questions <input type="number" id="numQ" min="5" value="40"></label>
+        <button id="customStart" class="primary">Start custom test</button>
+      </div>
+    </details>
+
+    <div class="mode">
+      <span>Mode:</span>
+      <label><input type="radio" name="mode" value="practice" checked> Practice (instant feedback + explanations)</label>
+      <label><input type="radio" name="mode" value="exam"> Exam (answers revealed at the end)</label>
+    </div>
+    <p class="hint">Keys: <kbd>1</kbd>–<kbd>4</kbd> or <kbd>A</kbd>–<kbd>D</kbd> to answer · <kbd>Enter</kbd> for the next question.</p>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="screen">
+    <div class="progress"><div id="bar"></div></div>
+    <div class="qmeta">
+      <span id="qnum"></span>
+      <span id="qtopic" class="tag"></span>
+      <span id="qscore"></span>
+    </div>
+    <h2 id="qtext"></h2>
+    <div id="opts" class="opts"></div>
+    <div id="feedback" class="feedback hidden"></div>
+    <div class="qnav">
+      <button id="quitBtn" class="ghost">End test</button>
+      <button id="nextBtn" class="primary" disabled>Next →</button>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="screen">
+    <h1>Results</h1>
+    <div id="scoreBig" class="scorebig"></div>
+    <div id="byTopic" class="bytopic"></div>
+    <div class="row">
+      <button id="retryWrong" class="primary">Retry the ones I missed</button>
+      <button id="again" >Same test again (reshuffled)</button>
+      <button id="home" class="ghost">Back to start</button>
+    </div>
+    <h3 id="reviewHead">Review</h3>
+    <div id="review"></div>
+  </section>
+</main>
+
+<!-- CHEAT SHEET -->
+<dialog id="cheat">
+  <h2>Hand rules &amp; key ideas</h2>
+  <p><b>Which hand:</b> RIGHT hand for conventional current / + charges. LEFT hand for electron flow / − charges.</p>
+  <table>
+    <tr><th>Situation</th><th>Thumb</th><th>Fingers</th><th>Palm / result</th></tr>
+    <tr><td>Straight wire (closed hand)</td><td>Current</td><td>Curl = B</td><td>—</td></tr>
+    <tr><td>Coil / solenoid (closed hand)</td><td>N pole (B inside)</td><td>Curl = current</td><td>—</td></tr>
+    <tr><td>Force on wire or charge (open hand)</td><td>I or v</td><td>B</td><td>Palm = force</td></tr>
+    <tr><td>Induction in a moving wire (open hand)</td><td>Velocity of the wire</td><td>B</td><td>Palm = induced current</td></tr>
+  </table>
+  <ul>
+    <li><b>Induction needs CHANGE:</b> a changing flux, or a wire cutting across field lines. A still magnet in a coil → 0.</li>
+    <li><b>Lenz:</b> the induced current opposes the change. Approaching → same pole (repel). Leaving → opposite pole (attract back).</li>
+    <li><b>Flux method:</b> flux increasing → induced B is opposite; decreasing → the same way.</li>
+    <li><b>Counter-clockwise current</b> seen from a face = that face is N. Clockwise = S.</li>
+    <li><b>The force on an induced current always opposes v.</b> Use it to check your answer.</li>
+    <li><b>Magnetic force ⊥ v:</b> it does no work, so the speed is constant; the direction (velocity, momentum) changes.</li>
+    <li>ε = lvB (from Fm = Fe) · ε = −NΔΦ/Δt · r = mv/(qB) · v = E/B</li>
+    <li><b>Generator:</b> emf max when the coil plane ∥ B (flux 0); emf 0 when the plane ⊥ B (flux max). Slip rings → AC; split ring → DC.</li>
+  </ul>
+  <form method="dialog"><button class="primary">Close</button></form>
+</dialog>
+
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
